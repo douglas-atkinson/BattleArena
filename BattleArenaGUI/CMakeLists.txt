@@ -39,7 +39,7 @@ if(MSVC)
     target_compile_options(BattleArenaCore PRIVATE /W4 /permissive-)
 endif()
 
-add_executable(BattleArenaGUI
+add_executable(BattleArenaGUI WIN32
     src/main.cpp
     src/Art.cpp
     src/Art.hpp
@@ -51,7 +51,12 @@ add_executable(BattleArenaGUI
     src/LogScroll.hpp
     src/ViewState.hpp)
 target_compile_features(BattleArenaGUI PRIVATE cxx_std_20)
+
 target_link_libraries(BattleArenaGUI PRIVATE BattleArenaCore SFML::Graphics)
+
+if(WIN32)
+    target_link_libraries(BattleArenaGUI PRIVATE SFML::Main)
+endif()
 
 if(MSVC)
     target_compile_options(BattleArenaGUI PRIVATE /W4 /permissive- /utf-8)
