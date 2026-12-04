@@ -1,54 +1,84 @@
 # BattleArena
-A C++ Programming Adventure
 
-Created by Doug Atkinson
-Copyright (c) 2026 Doug Atkinson
+**A C++ programming adventure**
+Created by Douglas Atkinson · © 2026 Douglas Atkinson
 
-## About the Game
+BattleArena is a small, turn-based fantasy combat game and an educational C++ project. Play as **Bob**, a knight facing four monsters: **Grub** the Goblin, **Brak** the Ogre, **Bones** the Skeleton, and **Squeak** the Bat.
 
-BattleArena began as a C++ teaching project demonstrating object-oriented programming, inheritance, polymorphism, and game logic.
+The project began as a classroom demonstration of object-oriented programming. It later inspired the fictional rock band **Bob and the Monsters** and their debut album, *Git Happens*.
 
-Play as Bob, a knight attempting to survive an arena filled with monsters, including Grub the Goblin, Squeak the Bat, Brak the Ogre, and Bones the Skeleton.
+## Play the game (Windows x64)
 
-The game later inspired *Git Happens*, the debut album by Bob and the Monsters!
+Download the latest packaged Windows release from [GitHub Releases](https://github.com/douglas-atkinson/BattleArena/releases). Extract the **entire** ZIP archive, then double-click **`BattleArenaGUI.exe`**. Keep the `assets/` folder alongside the executable.
 
-## Installation
+The release does not require Visual Studio, CMake, or a separate SFML installation. For the player-focused instructions included in the download, see [`packaging/README.md`](packaging/README.md).
 
-1. Extract the entire ZIP archive to a folder of your choice.
-2. Double-click BattleArena.exe.
-3. Have fun!
+### Controls
 
-Requires a 64-bit Windows computer. No installation, Visual Studio, CMake, or SFML setup is necessary.
+| Input | Action |
+| --- | --- |
+| `W`, `A`, `S`, `D` | Enter movement directions (several can be combined, within Bob's speed limit) |
+| `R` | Rest |
+| `F` | Fight |
+| `Enter` | Submit a command |
+| `Backspace` | Edit a command |
+| `Escape` | Close the game |
+| Mouse | Inspect characters and scroll the combat log |
+| `F8` | Save the combat log as a text file in **Documents/BattleArena/BattleLogs** |
 
-Keep the assets folder alongside BattleArena.exe.
+## For developers and students
 
-## Controls
+BattleArena demonstrates C++20 class design, inheritance and polymorphism, a separation between game rules and presentation, and automated testing. The console and graphical versions use the **same core game model**; SFML is used only in the graphical presentation.
 
-- W, A, S, D — Move
-- R — Rest
-- F — Fight
-- Enter — Submit your command
-- Backspace — Edit your command
-- Escape — Exit the game
-- Mouse — Inspect characters and scroll through the combat log
-- F8 — Save the combat log to Documents/BattleArena/BattleLogs
+### Repository layout
 
-Movement commands may contain multiple direction keys, subject to Bob's movement speed.
+```text
+BattleArena/             C++ game model and console entry point
+BattleArenaGUI/
+  src/                  SFML graphical presentation
+  assets/               Game assets, including the Tuffy font
+  tests/                Automated tests
+packaging/
+  README.md             Player instructions used in the Windows ZIP
+  THIRD_PARTY_NOTICES.md
+  THIRD_PARTY_LICENSES/  Bundled dependency licenses
+CMakeLists.txt           Unified CMake build and CPack release rules
+CMakePresets.json        x64 Debug and Release configurations
+LICENSE.txt             MIT license for BattleArena
+```
 
-## Artwork and AI Assistance
+### Building from source
 
-Character artwork and visual designs for BattleArena were developed with the assistance of generative AI tools. Creative direction, selection, refinement, and integration were performed as part of the game's development.
+**Requirements:** A C++20-capable MSVC toolchain (for example, Visual Studio 2026 with the Desktop development with C++ workload), CMake 3.28 or newer, Ninja, and Git/network access for the initial SFML source download. The CMake project fetches **SFML 3.1.0** automatically.
 
-BattleArena was created as an educational programming project.
+In Visual Studio, open the repository as a **folder** (not `BattleArena.sln`), select the `x64-release` CMake configuration, and build **BattleArenaGUI**. The classic `.sln` is for the separate console project.
 
-## License
+Alternatively, from the repository root in an **x64 Visual Studio Developer Command Prompt**:
 
-BattleArena is distributed under the MIT License. See LICENSE.txt.
+```bat
+cmake --preset x64-release
+cmake --build --preset x64-release
+ctest --preset x64-release --output-on-failure
+```
 
-Third-party software and font licenses are provided separately.
+The graphical executable and its copied `assets/` folder are generated under `out/build/x64-release/bin/`. The two CTest tests are `LogScrollTests` and `TurnFlowTests`.
 
-## The Music
+### Creating a Windows ZIP release
 
-Meet the band and listen to the album that the game inspired:
+After a successful Release build and tests, run:
 
-https://dougatkinson.org/git-happens/
+```bat
+cpack --config out/build/x64-release/CPackConfig.cmake -G ZIP -B out/build/x64-release
+```
+
+This creates `out/build/x64-release/BattleArena-v1.0-Windows-x64.zip` for version 1.0, containing the graphical executable, game assets, player README, MIT license, and third-party notices/licenses. Build and test executables other than `BattleArenaGUI.exe` are not distributed.
+
+## Artwork, AI assistance, and licenses
+
+Character artwork and visual designs were developed with generative AI assistance; creative direction, selection, refinement, and integration were part of the development process.
+
+BattleArena's own source code is released under the **MIT License**. See [`LICENSE.txt`](LICENSE.txt). Open-source dependencies are acknowledged in [`packaging/THIRD_PARTY_NOTICES.md`](packaging/THIRD_PARTY_NOTICES.md), with their license texts in [`packaging/THIRD_PARTY_LICENSES/`](packaging/THIRD_PARTY_LICENSES/). The bundled Tuffy font has its own notice in `BattleArenaGUI/assets/fonts/tuffy-LICENSE.txt`.
+
+## The music
+
+Meet Bob and the Monsters and hear *Git Happens*, the album that grew out of the game: **https://dougatkinson.org/git-happens/**

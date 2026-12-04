@@ -49,9 +49,14 @@ if(WIN32)
     install(DIRECTORY "${CMAKE_SOURCE_DIR}/BattleArenaGUI/assets"
         DESTINATION ".")
 
-    # Include player instructions and license.
+    # Ship player documentation as README.md, not the repository developer guide.
     install(FILES
-        "${CMAKE_SOURCE_DIR}/README.md"
+        "${CMAKE_SOURCE_DIR}/packaging/README.md"
+        DESTINATION "."
+        RENAME "README.md")
+
+    # Include the project's MIT license.
+    install(FILES
         "${CMAKE_SOURCE_DIR}/LICENSE.txt"
         DESTINATION ".")
 
